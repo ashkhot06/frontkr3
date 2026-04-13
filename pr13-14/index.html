@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  
+  <link rel="manifest" href="/pr13-14/manifest.json">
+  
+  <meta name="mobile-web-app-capable" content="yes">
+  
+  <meta name="theme-color" content="#4285f4">
+  
+  <link rel="apple-touch-icon" href="/pr13-14/icons/favicon-152x152.png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  
+  <title>Мои заметки | PWA</title>
+  
+  <link rel="stylesheet" href="https://unpkg.com/chota@latest">
+  <link rel="icon" type="image/png" sizes="16x16" href="/pr13-14/icons/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/pr13-14/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/pr13-14/icons/favicon-48x48.png">
+  
+  <style>
+    body {
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #4285f4;
+      text-align: center;
+    }
+    #notes-list {
+      margin-top: 20px;
+      list-style: none;
+      padding: 0;
+    }
+    #notes-list li {
+      background: #f5f5f5;
+      margin: 10px 0;
+      padding: 12px 15px;
+      border-radius: 8px;
+      word-break: break-word;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+    .delete-btn {
+      background: #ff5252;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .delete-btn:hover {
+      background: #ff1744;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    button[type="submit"] {
+      background: #4285f4;
+      color: white;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+    button[type="submit"]:hover {
+      background: #3367d6;
+    }
+    .offline-badge {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff9800;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: none;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .online-badge {
+      background: #4caf50;
+    }
+    .empty-message {
+      text-align: center;
+      color: #999;
+      padding: 40px;
+    }
+    .stats {
+      text-align: center;
+      font-size: 14px;
+      color: #888;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 20px;">
+    <img src="/pr13-14/icons/favicon-64x64.png" alt="Иконка" width="64" height="64" style="border-radius: 15px;">
+    <h1 style="margin: 0; color: #4285f4;">Мои заметки</h1>
+  </header>
+  
+  <form id="note-form" class="row g-2">
+    <div class="col-9">
+      <input class="input" type="text" id="note-input" placeholder="Введите новую заметку..." required>
+    </div>
+    <div class="col-3">
+      <button class="button primary" type="submit">➕ Добавить</button>
+    </div>
+  </form>
+  
+  <ul id="notes-list"></ul>
+  <div class="stats" id="stats"></div>
+  
+  <div id="offline-badge" class="offline-badge">📡 Офлайн режим</div>
+
+  <script src="/pr13-14/app.js"></script>
+</body>
+</html>

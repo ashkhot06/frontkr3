@@ -1,0 +1,8 @@
+{
+  "name": "Заметки с напоминаниями",
+  "short_name": "Заметки",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#4285f4",
+  "icons": []
+}
