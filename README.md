@@ -10,14 +10,6 @@
 - Напоминаний с возможностью откладывания
 
 
-## Структура проекта
-
-frontkr3
-├── pr13-14 # Практики 13-14: Service Worker + Web App Manifest
-├── pr15-16 # Практики 15-16: HTTPS + App Shell + WebSocket + Push
-├── pr17 # Практика 17: Детализация Push (напоминания)
-└── README.md
-
 ## Практика 13-14: Service Worker + Web App Manifest
 
 ### Функционал
